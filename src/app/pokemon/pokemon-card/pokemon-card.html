@@ -1,0 +1,9 @@
+<div class="card" (click)="selectPokemon(pokemon.id)">
+    <!--Al poner loading lazy evitamos que carguen mas imagenes de las que se ven por pantalla-->
+    <img loading="lazy" [src]="pokemon.sprite" [alt]="pokemon.name"/>
+    
+    <div class="info">
+      <p>No. {{ pokemon.id }}</p>
+      <p>{{ pokemon.name | titlecase }}</p>
+  </div>
+</div>

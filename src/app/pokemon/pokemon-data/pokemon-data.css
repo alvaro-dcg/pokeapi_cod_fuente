@@ -1,0 +1,116 @@
+h1 {
+    font-size: 50px;
+    margin-bottom: -10px;
+}
+
+.botonAtras {
+  background: #303030;
+  color: white;
+  padding: 12px 30px;
+  margin: 5px;
+  border-radius: 8px;
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.botonAtras:hover {
+  transform: translateY(-2px);
+}
+
+/*Contiene las tres columnas*/
+.pokemon-data-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  align-items: center;
+}
+
+/*Primera columna*/
+.pokemon-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 50px;
+}
+
+.pokemon-sprite {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}
+
+.checkmark {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.checkmark input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.checkmark span {
+    font-size: 20px;
+}
+
+/*Segunda columna*/
+.pokemon-typing-abilities {
+    display: flex;
+    flex-direction: column;
+    font-size: large;
+}
+
+.pokemon-typing p {
+  font-size: 20px;
+}
+
+.pokemon-abilities p {
+  font-size: 20px;
+}
+
+/*Tercera columna*/
+.pokemon-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /*Espacio entre filas*/
+  width: 270px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 40px; /*Primera col ancho 100px, tercera col 40 px, el resto para segunda col*/
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-name {
+  text-align: right;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.stat-bar {
+  background-color: #ddd;
+  height: 13px;
+  border-radius: 6px;
+  overflow: hidden; /* esconde lo que se sale */
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 6px;
+  background-color: #4caf50;
+}
+
+.stat-value {
+  font-size: 15px;
+}
+

@@ -1,0 +1,56 @@
+@if (!pokemon()) {
+  <div class="loading">Loading...</div>
+}
+@else {
+    <h1>{{pokemon()?.name | titlecase}}</h1>
+
+<div class="pokemon-data-container">
+    <div class="pokemon-image">
+        <img class="pokemon-sprite" [src] = "isShiny() ? pokemon()?.shiny: pokemon()?.sprite" [alt]="pokemon()?.name"/>
+        <div class="checkmark">
+            <input type="checkbox" (change)="shinyChange()" />
+            <span>Shiny</span>
+        </div>
+    </div>
+
+    <div class="pokemon-typing-abilities">
+        <div class="pokemon-typing">
+            <h2>Types: </h2> 
+            @for (t of pokemon()?.types; track t) {
+                <p>{{ t | titlecase }}</p>
+            }
+        </div>
+
+        <div class="pokemon-abilities">
+            <h2>Abilities: </h2> 
+            @for (a of pokemon()?.abilities; track $index) {
+                <p>
+                    {{ a.name | titlecase }}
+                    @if (a.is_hidden) {
+                        <span> (Hidden)</span>
+                    }
+                </p>
+            }
+        </div>
+    </div>
+
+    <div class="pokemon-stats">
+        <h2>Stats: </h2>
+        @for (s of pokemon()?.stats; track s.stat.name) {
+            <div class="stat-row">
+                <span class="stat-name">{{ s.stat.name | titlecase }}</span>
+                <div class="stat-bar">
+                    <!--style.width.% vincula el ancho del porcentaje-->
+                    <!--stat base entre 255 que es el valor maximo por 100 para porcentaje-->
+                    <div class="stat-fill" [style.width.%]="(s.base_stat / 255) * 100"></div>
+                </div>
+                <span class="stat-value">{{ s.base_stat }}</span>
+            </div> 
+        }
+        <p><strong>Total:</strong> {{baseTotal}}</p>
+    </div>
+</div>
+
+<button class="botonAtras" (click)="goBack()">Return</button>
+
+}

@@ -1,0 +1,39 @@
+<h1>Pokédex</h1>
+
+<!--Barra de busqueda-->
+<div class="search-box">
+  <input 
+    type="text" 
+    placeholder="Search by name or number..."
+    (keyup.enter)="searchPokemon($event)"
+    #searchInput
+  >
+  <button (click)="searchPokemon(searchInput.value)">Search</button>
+</div>
+
+<!--Numero de pokemon que se muestran-->
+<div class="pokemon-per-page">
+   <span>Show</span>
+   <select class="selector" (change)="changePageSize($event)">
+      <option value="15">15</option>
+      <option value="30" selected>30</option>
+      <option value="50">50</option>
+      <option value="100">100</option>
+      <option value="1025">All</option>
+   </select>
+</div>
+
+<!--Lista de pokemon-->
+<div class="pokedex-list">
+   @for (pokemon of pokedex(); track pokemon.id) {
+      <app-pokemon-card [pokemon]="pokemon" (selectedPokemon)="onPokemonSelected($event)" />
+   }
+</div>
+
+<!--Botones para la anterior o siguiente pagina-->
+@if (currentPage() > 1) {
+   <button class="boton-pagina" (click)="prevPage()">Prev Page</button>
+}
+@if (currentPage() < maxPage) {
+   <button class="boton-pagina" (click)="nextPage()">Next Page</button>
+}
